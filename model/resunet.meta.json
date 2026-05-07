@@ -1,0 +1,8 @@
+{
+  "status": "demo-trained",
+  "source": "synthetic crack bootstrap",
+  "epochs": 1,
+  "steps_per_epoch": 12,
+  "validation_steps": 3,
+  "batch_size": 2
+}
