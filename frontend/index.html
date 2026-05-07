@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f2ea">
+    <title>AI Structural Crack Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="ambient ambient-a"></div>
+        <div class="ambient ambient-b"></div>
+        <div class="ambient ambient-c"></div>
+
+        <header class="site-header">
+            <nav class="topbar glass-panel">
+                <a class="brand" href="#hero" aria-label="AI Structural Crack Detection">
+                    <span class="brand-mark"></span>
+                    <span class="brand-copy">
+                        <span class="eyebrow">ResU-Net Segmentation Suite</span>
+                        <strong>AI Structural Crack Detection</strong>
+                    </span>
+                </a>
+
+                <div class="topbar-links">
+                    <a href="#workspace">Workspace</a>
+                    <a href="#resultsSection">Results</a>
+                    <a href="#platform">Platform</a>
+                </div>
+
+                <div class="topbar-actions">
+                    <a id="docsLink" class="link-button" href="#" target="_blank" rel="noreferrer">API Docs</a>
+                    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+                        <span class="toggle-track">
+                            <span class="toggle-thumb"></span>
+                        </span>
+                        <span id="themeToggleLabel">Dark mode</span>
+                    </button>
+                </div>
+            </nav>
+
+            <section id="hero" class="hero">
+                <div class="hero-copy reveal">
+                    <p class="section-tag">Full Inspection Web Application</p>
+                    <h1>Automated Pixel-Level Detection of Structural Faults Using a Modified U-Net Architecture.</h1>
+                    <p class="hero-text">
+                        This application combines ResU-Net inference, crack mask rendering, and overlay analytics inside a responsive
+                        glassmorphism interface built for demos, portfolio showcases, and infrastructure inspection workflows.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="primary-link" href="#workspace">Launch Workspace</a>
+                        <a class="secondary-link" href="#platform">Explore Platform</a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div class="hero-metric">
+                            <span>Input</span>
+                            <strong>Surface imagery</strong>
+                        </div>
+                        <div class="hero-metric">
+                            <span>Outputs</span>
+                            <strong>Mask, overlay, downloads</strong>
+                        </div>
+                        <div class="hero-metric">
+                            <span>Stack</span>
+                            <strong>FastAPI, TensorFlow, OpenCV</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-stage reveal">
+                    <div class="glass-panel stage-frame">
+                        <div class="stage-topline">
+                            <span class="status-dot"></span>
+                            <span id="heroStatusLabel">Connecting to inference service</span>
+                        </div>
+
+                        <div class="stage-visual">
+                            <div class="stage-surface">
+                                <div class="stage-grid"></div>
+                                <div class="stage-crack stage-crack-a"></div>
+                                <div class="stage-crack stage-crack-b"></div>
+                                <div class="stage-overlay"></div>
+                            </div>
+                        </div>
+
+                        <div class="stage-cards">
+                            <article class="mini-panel">
+                                <span class="mini-label">Model status</span>
+                                <strong id="modelValue">Checking</strong>
+                            </article>
+                            <article class="mini-panel">
+                                <span class="mini-label">Backend</span>
+                                <strong id="backendValue">Waiting</strong>
+                            </article>
+                            <article class="mini-panel wide">
+                                <span class="mini-label">Live message</span>
+                                <strong id="healthMessage">Health check has not completed yet.</strong>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </header>
+
+        <main class="dashboard">
+            <section id="workspace" class="workspace-grid">
+                <div class="glass-panel workspace-panel reveal">
+                    <div class="panel-header">
+                        <div>
+                            <p class="section-tag">Inspection Workspace</p>
+                            <h2>Upload an image and run crack segmentation</h2>
+                        </div>
+                        <span id="apiStatus" class="status-pill">Checking API</span>
+                    </div>
+
+                    <div class="workspace-shell">
+                        <label id="dropzone" class="dropzone" for="fileInput">
+                            <input id="fileInput" type="file" accept="image/*" hidden>
+                            <div class="dropzone-badge">Drag and drop</div>
+                            <div class="dropzone-icon"></div>
+                            <strong>Drop an image to analyze</strong>
+                            <p>Click to browse or drag a concrete, bridge, tunnel, or wall image into the workspace.</p>
+                            <small>JPG, PNG, WEBP, and AVIF accepted. Maximum file size: 15 MB.</small>
+                        </label>
+
+                        <div id="previewCard" class="preview-card hidden">
+                            <div class="preview-media">
+                                <img id="previewImage" src="" alt="Uploaded preview">
+                            </div>
+                            <div class="preview-meta">
+                                <div>
+                                    <p class="section-tag">Selected File</p>
+                                    <strong id="fileName">No file selected</strong>
+                                    <p id="fileMeta">Select an image to start analysis.</p>
+                                </div>
+                                <button id="clearButton" class="ghost-button" type="button">Remove image</button>
+                            </div>
+                        </div>
+
+                        <div class="evaluation-card glass-subpanel">
+                            <div class="evaluation-copy">
+                                <p class="section-tag">Optional Evaluation</p>
+                                <h3>Add a labeled crack mask to calculate IoU</h3>
+                                <p class="support-text">
+                                    Upload a binary ground-truth mask for the same image to measure overlap between the predicted
+                                    crack segmentation and the labeled reference.
+                                </p>
+                            </div>
+
+                            <div class="evaluation-actions">
+                                <label class="secondary-button inline-upload" for="maskInput">Upload ground-truth mask</label>
+                                <input id="maskInput" type="file" accept="image/*" hidden>
+                                <button id="clearMaskButton" class="ghost-button hidden" type="button">Remove mask</button>
+                            </div>
+
+                            <div id="maskReferenceCard" class="mask-reference hidden">
+                                <div>
+                                    <span class="summary-label">Evaluation mask</span>
+                                    <strong id="maskReferenceName">No mask selected</strong>
+                                </div>
+                                <p id="maskReferenceMeta" class="support-text">
+                                    IoU is only available when a labeled crack mask is uploaded.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <button id="analyzeButton" class="primary-button" type="button" disabled>
+                            <span id="analyzeLabel">Analyze image</span>
+                        </button>
+                        <p id="statusText" class="support-text">Upload an image to begin crack segmentation.</p>
+                    </div>
+                </div>
+
+                <aside class="workspace-side">
+                    <section class="glass-panel side-panel reveal">
+                        <div class="panel-header compact">
+                            <div>
+                                <p class="section-tag">System Overview</p>
+                                <h2>Inference and visualization pipeline</h2>
+                            </div>
+                        </div>
+
+                        <div class="status-stack">
+                            <div class="status-card">
+                                <span>Status</span>
+                                <strong id="sideStatusValue">Checking API</strong>
+                            </div>
+                            <div class="status-card">
+                                <span>Model</span>
+                                <strong id="sideModelValue">Waiting</strong>
+                            </div>
+                            <div class="status-card">
+                                <span>Backend</span>
+                                <strong id="sideBackendValue">Waiting</strong>
+                            </div>
+                        </div>
+
+                        <ul class="pipeline-list">
+                            <li>Resize and normalize input imagery to 256 x 256</li>
+                            <li>Run ResU-Net inference when trained weights are available</li>
+                            <li>Generate a binary crack mask for segmentation review</li>
+                            <li>Create a contour-highlighted overlay for presentation and QA</li>
+                        </ul>
+
+                        <div id="loader" class="loader-card hidden" aria-live="polite">
+                            <div class="loader-ring"></div>
+                            <div>
+                                <strong>Running segmentation</strong>
+                                <p>Preparing the mask and overlay visualization.</p>
+                            </div>
+                        </div>
+
+                        <div id="errorBanner" class="error-banner hidden" role="alert">
+                            <strong>Prediction failed</strong>
+                            <p id="errorText">Something went wrong.</p>
+                        </div>
+                    </section>
+
+                    <section class="glass-panel quick-panel reveal">
+                        <p class="section-tag">Capabilities</p>
+                        <div class="quick-list">
+                            <article>
+                                <strong>Side-by-side review</strong>
+                                <p>Original, mask, and overlay outputs stay aligned in one dashboard.</p>
+                            </article>
+                            <article>
+                                <strong>Comparison slider</strong>
+                                <p>Inspect how the overlay changes the original surface image in real time.</p>
+                            </article>
+                            <article>
+                                <strong>Export-ready assets</strong>
+                                <p>Download original, mask, and overlay outputs directly from the result panel.</p>
+                            </article>
+                        </div>
+                    </section>
+                </aside>
+            </section>
+
+            <section id="resultsSection" class="results-section hidden">
+                <div class="section-head reveal">
+                    <div>
+                        <p class="section-tag">Inspection Results</p>
+                        <h2>Review the segmentation output</h2>
+                    </div>
+
+                    <div class="metric-strip">
+                        <div class="metric-chip">
+                            <span>Confidence</span>
+                            <strong id="confidenceMetric">0%</strong>
+                        </div>
+                        <div class="metric-chip">
+                            <span>Crack area</span>
+                            <strong id="crackMetric">0%</strong>
+                        </div>
+                        <div class="metric-chip">
+                            <span>Mask pixels</span>
+                            <strong id="maskPixelsMetric">0</strong>
+                        </div>
+                        <div class="metric-chip">
+                            <span>IoU</span>
+                            <strong id="iouMetric">N/A</strong>
+                        </div>
+                        <div class="metric-chip">
+                            <span>Latency</span>
+                            <strong id="timeMetric">0 ms</strong>
+                        </div>
+                        <div class="metric-chip">
+                            <span>Mode</span>
+                            <strong id="modeMetric">-</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <article class="glass-panel result-card reveal">
+                        <div class="card-head">
+                            <div>
+                                <p class="section-tag">Original</p>
+                                <h3>Source frame</h3>
+                            </div>
+                        </div>
+                        <img id="originalImage" src="" alt="Original uploaded image">
+                    </article>
+
+                    <article class="glass-panel result-card reveal">
+                        <div class="card-head">
+                            <div>
+                                <p class="section-tag">Mask</p>
+                                <h3>Predicted crack mask</h3>
+                            </div>
+                        </div>
+                        <img id="maskImage" src="" alt="Predicted crack mask">
+                    </article>
+
+                    <article class="glass-panel result-card reveal">
+                        <div class="card-head">
+                            <div>
+                                <p class="section-tag">Overlay</p>
+                                <h3>Highlighted crack regions</h3>
+                            </div>
+                        </div>
+                        <img id="overlayImage" src="" alt="Overlay output">
+                    </article>
+                </div>
+
+                <div class="analysis-layout">
+                    <section class="glass-panel comparison-panel reveal">
+                        <div class="card-head">
+                            <div>
+                                <p class="section-tag">Comparison</p>
+                                <h3>Before and after slider</h3>
+                            </div>
+                        </div>
+
+                        <div class="comparison-stage">
+                            <img id="comparisonBefore" src="" alt="Original comparison layer">
+                            <div id="comparisonOverlay" class="comparison-overlay">
+                                <img id="comparisonAfter" src="" alt="Overlay comparison layer">
+                            </div>
+                            <div id="comparisonDivider" class="comparison-divider"></div>
+                            <input
+                                id="comparisonSlider"
+                                class="comparison-slider"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="52"
+                                aria-label="Comparison slider"
+                            >
+                        </div>
+                    </section>
+
+                    <section class="glass-panel summary-panel reveal">
+                        <div class="card-head">
+                            <div>
+                                <p class="section-tag">Export and Summary</p>
+                                <h3>Project-ready output package</h3>
+                            </div>
+                        </div>
+
+                        <div class="summary-block">
+                            <span class="summary-label">Processed file</span>
+                            <strong id="resultFileName">Not processed yet</strong>
+                        </div>
+
+                        <div class="summary-block">
+                            <span class="summary-label">Analysis summary</span>
+                            <p id="resultSummaryText" class="support-text">
+                                Run a prediction to populate crack statistics, latency, and segmentation details.
+                            </p>
+                        </div>
+
+                        <div class="download-actions">
+                            <button id="downloadOriginal" class="secondary-button" type="button">Download original</button>
+                            <button id="downloadMask" class="secondary-button" type="button">Download mask</button>
+                            <button id="downloadOverlay" class="secondary-button" type="button">Download overlay</button>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section id="platform" class="platform-grid">
+                <article class="glass-panel platform-card reveal">
+                    <p class="section-tag">Why this app</p>
+                    <h2>Structured like a full product, not a raw demo page.</h2>
+                    <p class="support-text">
+                        The interface is organized into an inspection workspace, a live system overview, result analytics, and export tools.
+                    </p>
+                </article>
+
+                <article class="glass-panel insight-card reveal">
+                    <span class="insight-index">01</span>
+                    <h3>Model-first workflow</h3>
+                    <p>Inference status, model health, and backend mode are exposed directly in the interface.</p>
+                </article>
+
+                <article class="glass-panel insight-card reveal">
+                    <span class="insight-index">02</span>
+                    <h3>Presentation-quality visuals</h3>
+                    <p>Glassmorphism cards, smooth transitions, and balanced layout make the app suitable for demos and submissions.</p>
+                </article>
+
+                <article class="glass-panel insight-card reveal">
+                    <span class="insight-index">03</span>
+                    <h3>Exportable outputs</h3>
+                    <p>Original frames, binary masks, and overlays can be downloaded immediately after prediction.</p>
+                </article>
+            </section>
+
+            <section class="glass-panel timeline-panel reveal">
+                <div class="panel-header compact">
+                    <div>
+                        <p class="section-tag">Workflow</p>
+                        <h2>From upload to crack visualization</h2>
+                    </div>
+                </div>
+
+                <div class="timeline-grid">
+                    <article class="timeline-step">
+                        <span>01</span>
+                        <strong>Load image</strong>
+                        <p>Bring a structure image into the upload workspace with drag and drop or file browse.</p>
+                    </article>
+                    <article class="timeline-step">
+                        <span>02</span>
+                        <strong>Run segmentation</strong>
+                        <p>FastAPI preprocesses the image and routes it through the segmentation pipeline.</p>
+                    </article>
+                    <article class="timeline-step">
+                        <span>03</span>
+                        <strong>Inspect outputs</strong>
+                        <p>Review original, mask, and overlay outputs with metrics and a comparison slider.</p>
+                    </article>
+                    <article class="timeline-step">
+                        <span>04</span>
+                        <strong>Export assets</strong>
+                        <p>Download the generated images for reports, project review, or portfolio presentation.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="./script.js" defer></script>
+</body>
+</html>

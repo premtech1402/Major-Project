@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # Backend API
+  backend:
+    build: .
+    container_name: crack-detection-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - API_DEBUG=True
+      - MODEL_PATH=/app/model/resunet.h5
+      - ENABLE_GPU=True
+    volumes:
+      - ./model:/app/model
+      - ./utils:/app/utils
+      - ./backend:/app/backend
+    networks:
+      - crack-detection-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  # Frontend (Nginx server)
+  frontend:
+    image: nginx:alpine
+    container_name: crack-detection-frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+    networks:
+      - crack-detection-network
+    restart: unless-stopped
+
+networks:
+  crack-detection-network:
+    driver: bridge
+
+volumes:
+  model_data:
+    driver: local
